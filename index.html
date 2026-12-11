@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saragada Aparan finished — Photographer Portfolio &amp; Resume</title>
+  <title>Saragada Aparanjitha — Photography Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,7 @@
   </script>
 
   <style>
-    /* Smooth editorial subtle grain and sheet borders */
+    /* Base screen typography & surface tokens */
     body {
       background-color: #FAF8F5;
       color: #181715;
@@ -61,81 +61,164 @@
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Custom scrollbar for modal & tables */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4F1EC;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CFC7BA;
-      border-radius: 9999px;
+    /* On-screen 1-Page A4 Preview mode (.one-page-preview) */
+    body.one-page-preview .one-page-sheet {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 6mm;
+      border: 1.5px solid #8C3B2B;
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 18px 42px -16px rgba(24, 23, 21, 0.24);
     }
 
-    /* Print / Save PDF styling for a clean 2-page resume sheet */
+    body.one-page-preview .one-page-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    /* Strict Single-Page A4 (210mm x 297mm) Print / Save 1-Page PDF Rules */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 11mm 12mm;
+        margin: 5mm;
       }
 
-      body {
+      html, body {
+        width: 200mm;
+        height: 287mm;
+        max-height: 287mm;
+        overflow: hidden !important;
         background: #FFFFFF !important;
         color: #111111 !important;
-        font-size: 10pt;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+        font-size: 6.5pt !important;
+        line-height: 1.12 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
+      header,
+      footer,
+      nav,
+      #mastheadSection,
+      #statusToast,
+      #section-portfolio,
+      #section-workflow,
+      #resumeToolbar,
+      #lightboxModal,
       .no-print {
         display: none !important;
       }
 
-      .print-only-header {
+      #section-resume {
         display: block !important;
-      }
-
-      .resume-sheet {
-        box-shadow: none !important;
-        border: 1px solid #D5CFC4 !important;
-        padding: 14px !important;
+        width: 200mm !important;
+        max-width: 200mm !important;
+        height: 287mm !important;
+        max-height: 287mm !important;
+        overflow: hidden !important;
         margin: 0 !important;
-        max-width: 100% !important;
+        padding: 0 !important;
       }
 
-      .page-break-before {
-        break-before: page;
-        page-break-before: always;
+      .one-page-sheet {
+        width: 200mm !important;
+        max-width: 200mm !important;
+        height: 287mm !important;
+        max-height: 287mm !important;
+        overflow: hidden !important;
+        border: 0.75pt solid #C8C0B2 !important;
+        border-radius: 3pt !important;
+        padding: 2mm 2.5mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
       }
 
-      table, tr, section {
-        break-inside: avoid;
-        page-break-inside: avoid;
+      .one-page-sheet * {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .one-page-sheet h3 {
+        font-size: 10.5pt !important;
+        line-height: 1.08 !important;
+      }
+
+      .one-page-sheet h4 {
+        font-size: 6.6pt !important;
+        line-height: 1.08 !important;
+        margin-bottom: 1pt !important;
+      }
+
+      .one-page-sheet p,
+      .one-page-sheet span,
+      .one-page-sheet td,
+      .one-page-sheet th,
+      .one-page-sheet li {
+        font-size: 6.2pt !important;
+        line-height: 1.1 !important;
+      }
+
+      .one-page-sheet table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+
+      .one-page-sheet th,
+      .one-page-sheet td {
+        padding: 0.8pt 2pt !important;
+        vertical-align: top !important;
+      }
+
+      .one-page-stack {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.4mm !important;
+      }
+
+      .print-badge-svg {
+        height: 28px !important;
       }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-accent/15 selection:text-accent">
 
-  <!-- Top Navigation & Utility Bar (hidden when printing) -->
+  <!-- Top Navigation Bar -->
   <header class="no-print sticky top-0 z-30 bg-paper/95 backdrop-blur border-b border-rule">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper font-serif text-lg font-semibold">SA</span>
+        <!-- Inline Brand Monogram SVG -->
+        <svg viewBox="0 0 36 36" class="w-8 h-8 rounded-full shrink-0" role="img" aria-label="Saragada Aparanjitha monogram">
+          <rect width="36" height="36" rx="18" fill="#181715" />
+          <circle cx="18" cy="18" r="11" fill="none" stroke="#FAF8F5" stroke-width="1.2" opacity="0.45" />
+          <text x="18" y="22" text-anchor="middle" fill="#FAF8F5" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="700">SA</text>
+        </svg>
         <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-muted font-medium">Contact Sheet &amp; Dossier</p>
+          <p class="text-xs uppercase tracking-[0.16em] text-muted font-semibold">Saragada Aparanjitha</p>
+          <p class="text-[11px] text-muted hidden sm:block">Photographer • Commercial &amp; Studio Shoots • Photography Instruction</p>
         </div>
       </div>
 
-      <!-- Primary Section Switcher -->
-      <nav aria-label="Primary sections" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <nav aria-label="Main sections" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           data-section-btn="portfolio"
           onclick="switchSection('portfolio')"
           class="section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper"
         >
-          Contact Sheet &amp; Work
+          Contact Sheet
         </button>
         <button
           type="button"
@@ -143,7 +226,7 @@
           onclick="switchSection('workflow')"
           class="section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40"
         >
-          Saree Shoot Floor &amp; Workflow
+          10-Rule Saree Shoot Floor
         </button>
         <button
           type="button"
@@ -151,33 +234,21 @@
           onclick="switchSection('resume')"
           class="section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40"
         >
-          Resume &amp; Credentials
+          1-Page Resume &amp; Dossier
         </button>
       </nav>
 
-      <!-- Quick Print / Save PDF Action -->
-      <button
-        type="button"
-        onclick="printResume()"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-accent text-white hover:bg-accent/90 transition shadow-sm"
-        title="Open print dialog to save a clean 2-page resume PDF"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
-        </svg>
-        <span>Print / Save PDF</span>
-      </button>
     </div>
   </header>
 
-  <!-- Editorial Masthead / Header for Saragada Aparan finished -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 border-b border-rule">
+  <!-- Editorial Masthead -->
+  <section id="mastheadSection" class="no-print max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 border-b border-rule">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
       <div class="lg:col-span-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-medium tracking-wide mb-3">
-          <span>ROLL NO. 01–08</span>
+          <span>CONTACT SHEET • ROLL 01–08</span>
           <span>•</span>
-          <span>RAW &amp; STUDIO COLOUR DISCIPLINE</span>
+          <span>STRICT 1-PAGE A4 PDF READY</span>
         </div>
         <h1 class="editorial-title text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink leading-[1.05]">
           Saragada Aparanjitha
@@ -186,87 +257,82 @@
           Photographer <span class="mx-1.5 text-accent">|</span> Commercial &amp; Studio Shoots <span class="mx-1.5 text-accent">|</span> Photography Instruction
         </p>
         <p class="mt-3 text-sm text-muted max-w-2xl leading-relaxed">
-          Practical studio floor photographer working on commercial saree and model shoots at Kankatala Textiles Pvt. Ltd., event coverage including Design Connect – Echoes 2025, photography instruction at Castra, and foundational training from INSD Visakhapatnam.
+          Commercial saree and model shoot floor photographer at Kankatala Textiles Pvt. Ltd., Best Creative Photographer honoree at Design Connect – Echoes 2025, photography educator at Castra, and Diploma graduate in Digital Photography from INSD Visakhapatnam.
         </p>
       </div>
 
-      <!-- Contact Details Card -->
       <div class="lg:col-span-4 bg-surface rounded-2xl border border-rule p-4 sm:p-5 shadow-xs">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-muted font-semibold mb-3">Direct Contact &amp; Base</p>
-        <ul class="space-y-2.5 text-sm">
-          <li class="flex items-start gap-2.5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-muted font-semibold mb-3">Direct Contact &amp; Camera Fleet</p>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-start gap-2">
             <span class="text-accent font-semibold shrink-0">Email:</span>
             <a href="mailto:saragadaaparanjithagmail.com" class="text-ink hover:text-accent underline decoration-rule underline-offset-4 break-all">
               saragadaaparanjithagmail.com
             </a>
           </li>
-          <li class="flex items-start gap-2.5">
+          <li class="flex items-start gap-2">
             <span class="text-accent font-semibold shrink-0">Phone:</span>
-            <a href="tel:+917569440455" class="text-ink hover:text-accent font-medium">
-              +91 7569440455
-            </a>
+            <a href="tel:+917569440455" class="text-ink hover:text-accent font-medium">+91 7569440455</a>
           </li>
-          <li class="flex items-start gap-2.5">
+          <li class="flex items-start gap-2">
             <span class="text-accent font-semibold shrink-0">Location:</span>
             <span class="text-ink">Saluru / Vizianagaram, Andhra Pradesh</span>
           </li>
         </ul>
-        <div class="mt-4 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span>Cameras: A7 II • A7R II • RX1 • VI • 5D</span>
+        <div class="mt-3.5 pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <span>Alpha 7 II • Alpha 7R II • RX1 • Sony VI • Canon 5D</span>
           <button
             type="button"
-            onclick="copyContactInfo()"
-            id="copyContactBtn"
+            onclick="copyContactDetails()"
             class="px-2.5 py-1 rounded-lg bg-paper hover:bg-accentSoft text-ink hover:text-accent border border-rule font-medium transition"
           >
-            Copy Contact
+            Copy Info
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Inline Toast / Status Banner (replaces alert()) -->
+  <!-- Inline Status Banner -->
   <div id="statusToast" role="status" aria-live="polite" class="no-print hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
     <div class="rounded-xl bg-ink text-paper px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between shadow-sm">
       <span id="statusToastText"></span>
-      <button type="button" onclick="hideToast()" class="text-paper/70 hover:text-paper ml-4 font-semibold">✕</button>
+      <button type="button" onclick="hideToast()" class="text-paper/75 hover:text-paper ml-4 font-semibold">✕</button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1: INTERACTIVE CONTACT SHEET & PORTFOLIO GALLERY                -->
+  <!-- 1A. INTERACTIVE CONTACT-SHEET PORTFOLIO & LIGHTBOX                    -->
   <!-- ===================================================================== -->
   <main id="section-portfolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Filter Tabs & View Meta -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
-      <div role="tablist" aria-label="Portfolio categories" class="flex flex-wrap items-center gap-2">
+      <div role="tablist" aria-label="Filter portfolio frames" class="flex flex-wrap items-center gap-2">
         <button
           type="button"
           role="tab"
           aria-selected="true"
           data-filter="all"
-          onclick="filterPortfolio('all')"
+          onclick="filterGallery('all')"
           class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper"
         >
-          All Work
+          All
         </button>
         <button
           type="button"
           role="tab"
           aria-selected="false"
-          data-filter="saree-studio"
-          onclick="filterPortfolio('saree-studio')"
+          data-filter="saree-floor"
+          onclick="filterGallery('saree-floor')"
           class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40"
         >
-          Saree &amp; Studio Floor
+          Saree Shoot Floor
         </button>
         <button
           type="button"
           role="tab"
           aria-selected="false"
           data-filter="events-creative"
-          onclick="filterPortfolio('events-creative')"
+          onclick="filterGallery('events-creative')"
           class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40"
         >
           Events &amp; Creative
@@ -275,416 +341,364 @@
           type="button"
           role="tab"
           aria-selected="false"
-          data-filter="teaching-diploma"
-          onclick="filterPortfolio('teaching-diploma')"
+          data-filter="studio-camera"
+          onclick="filterGallery('studio-camera')"
           class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40"
         >
-          Teaching &amp; Diploma
+          Studio &amp; Camera
         </button>
       </div>
 
-      <p id="portfolioCount" class="text-xs sm:text-sm text-muted">
-        Showing <strong class="text-ink">8</strong> contact-sheet frames • Click any frame to inspect lighting &amp; RAW notes
+      <p id="galleryCount" class="text-xs sm:text-sm text-muted">
+        Showing <strong class="text-ink">8</strong> contact-sheet frames • Click any frame to open lightbox
       </p>
     </div>
 
-    <!-- Contact Sheet Grid -->
-    <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated dynamically via JavaScript with rich SVG editorial plates -->
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated via JavaScript -->
     </div>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 2: SAREE SHOOT FLOOR & 10-RULE WORKFLOW CHECKLIST             -->
+  <!-- 1B. INTERACTIVE "10 RULES FOR EVERY SAREE SHOOT" CHECKLIST            -->
   <!-- ===================================================================== -->
   <section id="section-workflow" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="bg-surface rounded-2xl border border-rule p-6 sm:p-8 shadow-xs">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-rule">
         <div>
-          <span class="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Shoot Floor Guideline</span>
+          <span class="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Commercial Shoot Floor Standard</span>
           <h2 class="editorial-title text-3xl sm:text-4xl font-semibold text-ink mt-1">
-            10 Rules for Every Saree Shoot — Interactive Floor Checklist
+            10 Rules for Every Saree Shoot
           </h2>
           <p class="text-sm text-muted mt-1.5 max-w-3xl">
-            Follow in sequence on commercial saree &amp; model shoot floors (including Kankatala Textiles Pvt. Ltd. workflows). Check off each step during pre-shoot setup, colour calibration, and batch execution.
+            Applied daily on saree and model shoot floors (including Kankatala Textiles Pvt. Ltd.). Check off each floor rule to verify pre-shoot calibration, lighting, and sorting discipline.
           </p>
         </div>
 
-        <!-- Progress Counter & Reset -->
-        <div class="bg-paper rounded-xl border border-rule p-4 min-w-[240px]">
+        <div class="bg-paper rounded-xl border border-rule p-4 min-w-[245px]">
           <div class="flex items-center justify-between text-xs font-medium mb-1.5">
             <span class="text-muted uppercase tracking-wider">Floor Readiness</span>
-            <span id="checklistProgressLabel" class="text-ink font-semibold">0 / 10 Steps</span>
+            <span id="ruleProgressText" class="text-ink font-semibold">0 / 10 (0%)</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-rule overflow-hidden">
-            <div id="checklistProgressBar" class="h-full bg-accent transition-all duration-300" style="width: 0%"></div>
+            <div id="ruleProgressBar" class="h-full bg-accent transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="mt-3 flex items-center justify-between gap-2">
             <button
               type="button"
-              onclick="checkAllRules()"
+              onclick="completeAllRules()"
               class="text-xs font-medium text-accent hover:underline"
             >
-              Mark all ready
+              Complete all 10
             </button>
             <button
               type="button"
-              onclick="resetChecklist()"
-              class="text-xs font-medium text-muted hover:text-ink"
+              onclick="resetAllRules()"
+              class="px-2.5 py-1 rounded-lg bg-surface hover:bg-rule/60 text-ink border border-rule text-xs font-medium transition"
             >
-              Reset checklist
+              Reset Checklist
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Quick Technical Spec Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
-        <div class="rounded-xl bg-paper border border-rule p-4">
-          <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">File Format</p>
-          <p class="text-sm font-semibold text-ink mt-1">RAW Only (Never JPEG)</p>
-          <p class="text-xs text-muted mt-0.5">Preserves true colour latitude for post-shoot grading.</p>
-        </div>
-        <div class="rounded-xl bg-paper border border-rule p-4">
-          <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Lighting Rig</p>
-          <p class="text-sm font-semibold text-ink mt-1">3-Flash Rig (1 Ceiling, 2 Side)</p>
-          <p class="text-xs text-muted mt-0.5">Zero continuous/video light; flash fires on shutter click.</p>
-        </div>
-        <div class="rounded-xl bg-paper border border-rule p-4">
-          <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Exposure &amp; Aperture</p>
-          <p class="text-sm font-semibold text-ink mt-1">f/7.1 base to f/9 max + ISO Trim</p>
-          <p class="text-xs text-muted mt-0.5">Locked shutter/aperture; small ISO flex for light vs. dark.</p>
-        </div>
-        <div class="rounded-xl bg-paper border border-rule p-4">
-          <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Colour &amp; Weave Prep</p>
-          <p class="text-sm font-semibold text-ink mt-1">Grey Card + Palette &amp; Zari Sort</p>
-          <p class="text-xs text-muted mt-0.5">Extra curl/fold frame for double-shade sarees.</p>
-        </div>
-      </div>
-
-      <!-- 10 Interactive Checklist Items -->
-      <div id="workflowChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div id="rulesChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
         <!-- Populated via JavaScript -->
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 3: MODERNIZED 2-PAGE RESUME & CREDENTIALS VIEW                 -->
+  <!-- 1C & 2. STRICT 1-PAGE A4 RESUME & CREDENTIALS DOSSIER                -->
   <!-- ===================================================================== -->
   <section id="section-resume" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Resume Toolbar -->
-    <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div id="resumeToolbar" class="no-print flex flex-wrap items-center justify-between gap-3 mb-5">
       <div>
         <h2 class="editorial-title text-2xl sm:text-3xl font-semibold text-ink">
-          Curriculum Vitae &amp; Credentials Dossier
+          1-Page A4 Resume &amp; Credentials Dossier
         </h2>
         <p class="text-xs sm:text-sm text-muted">
-          Formatted cleanly across two structured pages for printing or saving as PDF.
+          Engineered to fit strictly onto <strong>1 single A4 sheet (210mm × 297mm)</strong> with zero overflow onto a second page.
         </p>
       </div>
-      <button
-        type="button"
-        onclick="printResume()"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-ink text-paper hover:bg-ink/90 transition"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleOnePagePreview()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-surface text-ink border border-rule hover:border-ink/50 transition"
+        >
+          1-Page A4 Preview
+        </button>
+        <button
+          type="button"
+          onclick="printOnePageResume()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-accent text-white hover:bg-accent/90 transition"
+        >
+          <span>Print / Save 1-Page A4 PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single-Page A4 Dossier Sheet (Strictly 1-Column Stacked Vertical Flow) -->
+    <article class="one-page-sheet bg-surface rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col gap-2.5">
+      <!-- Candidate Header & Complete Bio-Data -->
+      <div class="border-b-2 border-ink pb-1.5 flex items-start justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded bg-accentSoft text-accent">1-Page A4 Dossier</span>
+            <span class="text-[11px] font-semibold text-ink">POST APPLIED FOR: PHOTOGRAPHY</span>
+            <span class="text-[11px] text-muted">• DOB: 28/09/2004 • Nationality: Indian • Un-married</span>
+          </div>
+          <h3 class="editorial-title text-xl font-bold text-ink">SARAGADA APARANJITHA</h3>
+          <p class="text-[11px] text-muted">
+            Father: <strong class="text-ink">Saragada Gurumurthy</strong> • Languages: <strong class="text-ink">English, Telugu &amp; Hindi</strong> • Email: <strong class="text-ink">saragadaaparanjithagmail.com</strong> • Mobile: <strong class="text-ink">+917569440455</strong>
+          </p>
+          <p class="text-[11px] text-muted">
+            <strong class="text-ink">Address:</strong> H.NO. 2-13/25, PEDDAVEEDI, SALURU (MANDAL), VIZIANAGARAM DISTRIC, ANDHRA PRADESH - 535591
+          </p>
+        </div>
+
+        <!-- Inline SVG Portrait Emblem -->
+        <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-lg border border-rule shrink-0" role="img" aria-label="Portrait emblem of Saragada Aparanjitha">
+          <rect width="64" height="64" rx="8" fill="#F3E8E5" />
+          <circle cx="32" cy="23" r="10.5" fill="#8C3B2B" />
+          <path d="M11 57c2-11.5 10.5-17.5 21-17.5S51 45.5 53 57" fill="#181715" />
+          <circle cx="32" cy="22" r="4" fill="#FAF8F5" opacity="0.22" />
         </svg>
-        <span>Print / Save 2-Page PDF</span>
-      </button>
-    </div>
-
-    <!-- RESUME SHEET (Page 1 & Page 2) -->
-    <div class="resume-sheet bg-surface rounded-2xl border border-rule p-6 sm:p-8 shadow-xs space-y-8">
-
-      <!-- ==================== RESUME PAGE 1 ==================== -->
-      <div class="space-y-6">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-3">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">Page 01 • Profile, Experience &amp; Camera Systems</p>
-            <h3 class="editorial-title text-3xl font-bold text-ink mt-0.5">SARAGADA APARAN FINISHED</h3>
-            <p class="text-xs sm:text-sm text-muted">Post Applied For: <strong class="text-ink">Photography</strong> • Saluru / Vizianagaram, Andhra Pradesh • +91 7569440455 • saragadaaparanjithagmail.com</p>
-          </div>
-          <span class="text-xs px-3 py-1 rounded-full bg-paper border border-rule font-medium text-ink">Commercial &amp; Studio</span>
-        </div>
-
-        <!-- Experience Table -->
-        <div>
-          <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            <span>Experience</span>
-          </h4>
-          <div class="overflow-x-auto rounded-xl border border-rule">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-paper text-ink border-b border-rule">
-                <tr>
-                  <th class="py-2.5 px-3.5 font-semibold">Organization / Shoot Floor</th>
-                  <th class="py-2.5 px-3.5 font-semibold">Role &amp; Scope</th>
-                  <th class="py-2.5 px-3.5 font-semibold whitespace-nowrap">Duration</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-rule">
-                <tr class="bg-surface">
-                  <td class="py-2.5 px-3.5 font-medium text-ink">Saree Shoot Floor (Studio / Commercial Shoot) – Kankatala Textiles Pvt. Ltd.</td>
-                  <td class="py-2.5 px-3.5 text-muted">Model Shoot &amp; Photographer (10 Rules for Every Saree Shoot: RAW workflow, 3-flash setup, grey card, f/7.1–f/9 &amp; ISO control, colour/zari sorting, double-shade extra shot)</td>
-                  <td class="py-2.5 px-3.5 font-semibold text-accent whitespace-nowrap">Till now</td>
-                </tr>
-                <tr class="bg-paper/50">
-                  <td class="py-2.5 px-3.5 font-medium text-ink">NSD International School of Design (Dwaraka Nagar, Vizag)</td>
-                  <td class="py-2.5 px-3.5 text-muted">Creative Photographer (Design Connect – Echoes 2025, Viswanadh Sports Club)</td>
-                  <td class="py-2.5 px-3.5 text-ink whitespace-nowrap">20-08-2025 (Event)</td>
-                </tr>
-                <tr class="bg-surface">
-                  <td class="py-2.5 px-3.5 font-medium text-ink">Castra</td>
-                  <td class="py-2.5 px-3.5 text-muted">Teaching Photography (Practical camera handling, exposure &amp; visual composition instruction)</td>
-                  <td class="py-2.5 px-3.5 text-ink whitespace-nowrap">Jan 2024 to 2025</td>
-                </tr>
-                <tr class="bg-paper/50">
-                  <td class="py-2.5 px-3.5 font-medium text-ink">International School of Design (INSD – Visakhapatnam Centre)</td>
-                  <td class="py-2.5 px-3.5 text-muted">Diploma Student – Digital Photography (Creative Skills Assignments)</td>
-                  <td class="py-2.5 px-3.5 text-ink whitespace-nowrap">Academic Year 2023–24</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Camera Experience Table -->
-        <div>
-          <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            <span>Camera Experience</span>
-          </h4>
-          <div class="overflow-x-auto rounded-xl border border-rule">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-paper text-ink border-b border-rule">
-                <tr>
-                  <th class="py-2.5 px-3.5 font-semibold">Camera / Device Model</th>
-                  <th class="py-2.5 px-3.5 font-semibold">Camera Type / Category</th>
-                  <th class="py-2.5 px-3.5 font-semibold">How Used</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-rule">
-                <tr>
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Alpha 7 II</td>
-                  <td class="py-2.5 px-3.5 text-muted">Mirrorless Camera</td>
-                  <td class="py-2.5 px-3.5 text-muted">Event, creative &amp; shoot photography (Design Connect – Echoes 2025 &amp; studio/saree shoot floor workflow)</td>
-                </tr>
-                <tr class="bg-paper/50">
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Alpha 7R II</td>
-                  <td class="py-2.5 px-3.5 text-muted">High-Resolution Mirrorless Camera</td>
-                  <td class="py-2.5 px-3.5 text-muted">High-detail capture; RAW files, grey card colour reference, controlled aperture (f/7.1–f/9) &amp; ISO adjustments</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">RX1</td>
-                  <td class="py-2.5 px-3.5 text-muted">Compact Full-Frame Camera</td>
-                  <td class="py-2.5 px-3.5 text-muted">Portable / creative &amp; event photography</td>
-                </tr>
-                <tr class="bg-paper/50">
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Sony VI</td>
-                  <td class="py-2.5 px-3.5 text-muted">Sony Camera</td>
-                  <td class="py-2.5 px-3.5 text-muted">Photography shoots, creative assignments &amp; teaching photography</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Canon 5D</td>
-                  <td class="py-2.5 px-3.5 text-muted">DSLR Camera</td>
-                  <td class="py-2.5 px-3.5 text-muted">Studio / model &amp; saree shoot floor (3-light flash setup, RAW capture, colour/zari sorting, extra shot for double-shade sarees)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
 
-      <!-- ==================== RESUME PAGE 2 ==================== -->
-      <div class="page-break-before pt-6 border-t-2 border-dashed border-rule space-y-6">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-2.5">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">Page 02 • Education, Bio-Data &amp; Official Records</p>
-            <h3 class="editorial-title text-2xl font-bold text-ink">Education, Bio-Data &amp; Certifications Summary</h3>
-          </div>
-          <span class="text-xs text-muted">Saragada Aparan finished</span>
-        </div>
-
-        <!-- Education Table -->
+      <!-- 1-Column Stacked Dossier Blocks (1. Experience -> 2. Camera Experience -> 3. Education -> 4. Documents Details -> 5. STCW Courses) -->
+      <div class="one-page-stack flex flex-col gap-2">
+        <!-- 1. Experience -->
         <div>
-          <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            <span>Education</span>
-          </h4>
-          <div class="overflow-x-auto rounded-xl border border-rule">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <h4 class="text-[11px] uppercase tracking-[0.14em] font-bold text-ink mb-0.5">1. Experience</h4>
+          <div class="overflow-x-auto rounded border border-rule">
+            <table class="w-full text-left border-collapse text-[11px]">
               <thead class="bg-paper text-ink border-b border-rule">
                 <tr>
-                  <th class="py-2.5 px-3.5 font-semibold">Qualification</th>
-                  <th class="py-2.5 px-3.5 font-semibold">Institution / Board</th>
-                  <th class="py-2.5 px-3.5 font-semibold">Year &amp; Reference</th>
-                  <th class="py-2.5 px-3.5 font-semibold">Marks / Status</th>
+                  <th class="py-0.5 px-2 font-semibold">Organization / Shoot Floor</th>
+                  <th class="py-0.5 px-2 font-semibold">Position &amp; Details</th>
+                  <th class="py-0.5 px-2 font-semibold whitespace-nowrap">Duration</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-rule">
                 <tr>
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Diploma in Photography</td>
-                  <td class="py-2.5 px-3.5 text-muted">International School of Design (INSD – Visakhapatnam Centre)</td>
-                  <td class="py-2.5 px-3.5 text-muted">Academic Year 2023–24 (1-Year Comprehensive)</td>
-                  <td class="py-2.5 px-3.5 text-ink font-medium">Completed</td>
+                  <td class="py-0.5 px-2 font-semibold text-ink">NSD International School of Design (Dwaraka Nagar, Vizag)</td>
+                  <td class="py-0.5 px-2 text-muted">Creative Photographer (Design Connect – Echoes 2025, Viswanadh Sports Club)</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">20-08-2025 (Event)</td>
                 </tr>
-                <tr class="bg-paper/50">
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">Intermediate (MPC)</td>
-                  <td class="py-2.5 px-3.5 text-muted">Board of Intermediate Education, AP (Model School Junior College, Salur)</td>
-                  <td class="py-2.5 px-3.5 text-muted">May 2023 • Sl.No. W375665 • Reg: 2324216669</td>
-                  <td class="py-2.5 px-3.5 text-ink font-medium">450 Marks (Compartmentally)</td>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">Saree Shoot Floor (Studio / Commercial Shoot) – kankatala textis pvt Lvt</td>
+                  <td class="py-0.5 px-2 text-muted">Model Shoot &amp; Photographer (10 Rules for Every Saree Shoot)</td>
+                  <td class="py-0.5 px-2 font-bold text-accent whitespace-nowrap">Till now</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3.5 font-semibold text-ink">SSC (10th Class)</td>
-                  <td class="py-2.5 px-3.5 text-muted">Board of Secondary Education, AP (Sri Sai Surya Public School, Salur)</td>
-                  <td class="py-2.5 px-3.5 text-muted">June 2021 • Roll: 2106114610 • Cert: UU 064900</td>
-                  <td class="py-2.5 px-3.5 text-ink font-medium">574 Marks (First Division)</td>
+                  <td class="py-0.5 px-2 font-semibold text-ink">Castra</td>
+                  <td class="py-0.5 px-2 text-muted">Teaching Photography</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">Jan 2024 to 2025</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">International School of Design (INSD – Visakhapatnam Centre)</td>
+                  <td class="py-0.5 px-2 text-muted">Diploma Student – Digital Photography (Creative Skills Assignments)</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">Academic Year 2023–24</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Personal Bio-Data Grid -->
+        <!-- 2. Camera Experience -->
         <div>
-          <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            <span>Personal &amp; Address Details</span>
-          </h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div class="rounded-xl border border-rule bg-paper/40 p-3.5 space-y-1.5">
-              <p><span class="text-muted">Father's Name:</span> <strong class="text-ink">Saragada Gurumurthy</strong></p>
-              <p><span class="text-muted">Date of Birth:</span> <strong class="text-ink">28/09/2004</strong></p>
-              <p><span class="text-muted">Nationality &amp; Status:</span> <strong class="text-ink">Indian • Un-married</strong></p>
-              <p><span class="text-muted">Languages Known:</span> <strong class="text-ink">English, Telugu &amp; Hindi</strong></p>
-            </div>
-            <div class="rounded-xl border border-rule bg-paper/40 p-3.5 space-y-1.5">
-              <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Present &amp; Permanent Address</p>
-              <p class="text-ink leading-relaxed">
-                H.No. 2-13/25, Peddaveedi, Saluru (Mandal), Vizianagaram District, Andhra Pradesh – 535591.
-              </p>
-            </div>
+          <h4 class="text-[11px] uppercase tracking-[0.14em] font-bold text-ink mb-0.5">2. Camera Experience</h4>
+          <div class="overflow-x-auto rounded border border-rule">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-paper text-ink border-b border-rule">
+                <tr>
+                  <th class="py-0.5 px-2 font-semibold">Camera Model</th>
+                  <th class="py-0.5 px-2 font-semibold">Type &amp; Workflow Application</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink whitespace-nowrap">Alpha 7 II (Mirrorless Camera)</td>
+                  <td class="py-0.5 px-2 text-muted">Event, creative &amp; shoot photography (Design Connect – Echoes 2025 &amp; studio/saree shoot floor workflow)</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink whitespace-nowrap">Alpha 7R II (High-Resolution Mirrorless Camera)</td>
+                  <td class="py-0.5 px-2 text-muted">High-detail photography; RAW capture, grey card color reference, controlled aperture (f/7.1–f/9) &amp; ISO adjustments</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink whitespace-nowrap">RX1 (Compact Full-Frame Camera)</td>
+                  <td class="py-0.5 px-2 text-muted">Portable / creative &amp; event photography</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink whitespace-nowrap">Sony VI (Sony Camera)</td>
+                  <td class="py-0.5 px-2 text-muted">Photography shoots, creative assignments &amp; teaching photography</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink whitespace-nowrap">Canon 5D (DSLR Camera)</td>
+                  <td class="py-0.5 px-2 text-muted">Studio / model &amp; saree shoot floor (3-light flash setup, RAW capture, color/zari sorting, extra shot for double-shade sarees)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Documents & STCW Summary Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-accent"></span>
-              <span>Documents Summary</span>
-            </h4>
-            <div class="overflow-x-auto rounded-xl border border-rule">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-paper text-ink border-b border-rule">
-                  <tr>
-                    <th class="py-2 px-2.5 font-semibold">Document</th>
-                    <th class="py-2 px-2.5 font-semibold">Number</th>
-                    <th class="py-2 px-2.5 font-semibold">Issue / Place</th>
-                    <th class="py-2 px-2.5 font-semibold">Validity</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-rule">
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">Passport</td>
-                    <td class="py-2 px-2.5">AG707429</td>
-                    <td class="py-2 px-2.5">03/11/2025 • Vizag</td>
-                    <td class="py-2 px-2.5">02/11/2035</td>
-                  </tr>
-                  <tr class="bg-paper/50">
-                    <td class="py-2 px-2.5 font-medium">CDC (Indian)</td>
-                    <td class="py-2 px-2.5">MUM 643462</td>
-                    <td class="py-2 px-2.5">01/04/2026 • Mumbai</td>
-                    <td class="py-2 px-2.5">31/03/2036</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">INDOS No.</td>
-                    <td class="py-2 px-2.5">26ZM8101</td>
-                    <td class="py-2 px-2.5">—</td>
-                    <td class="py-2 px-2.5">Life Time</td>
-                  </tr>
-                  <tr class="bg-paper/50">
-                    <td class="py-2 px-2.5 font-medium">Yellow Fever</td>
-                    <td class="py-2 px-2.5">Batch 713</td>
-                    <td class="py-2 px-2.5">16/08/2026 • Vizag</td>
-                    <td class="py-2 px-2.5">Life Time</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">SID</td>
-                    <td class="py-2 px-2.5">C35868050</td>
-                    <td class="py-2 px-2.5">16/07/2026 • Chennai</td>
-                    <td class="py-2 px-2.5">15/07/2036</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div>
-            <h4 class="text-xs uppercase tracking-[0.16em] font-bold text-ink mb-2.5 flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-accent"></span>
-              <span>STCW Courses &amp; Certificates</span>
-            </h4>
-            <div class="overflow-x-auto rounded-xl border border-rule">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-paper text-ink border-b border-rule">
-                  <tr>
-                    <th class="py-2 px-2.5 font-semibold">Course</th>
-                    <th class="py-2 px-2.5 font-semibold">Cert. No.</th>
-                    <th class="py-2 px-2.5 font-semibold">Institute / Date</th>
-                    <th class="py-2 px-2.5 font-semibold">Validity</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-rule">
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">P.S.T</td>
-                    <td class="py-2 px-2.5">41403861012601121</td>
-                    <td class="py-2 px-2.5">Behara Inst. • 17-MAR-2026</td>
-                    <td class="py-2 px-2.5">Unlimited</td>
-                  </tr>
-                  <tr class="bg-paper/50">
-                    <td class="py-2 px-2.5 font-medium">P.S.S.R</td>
-                    <td class="py-2 px-2.5">41403861012601121</td>
-                    <td class="py-2 px-2.5">Behara Inst. • 17-MAR-2026</td>
-                    <td class="py-2 px-2.5">Unlimited</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">E.F.A</td>
-                    <td class="py-2 px-2.5">41403861012601121</td>
-                    <td class="py-2 px-2.5">Behara Inst. • 17-MAR-2026</td>
-                    <td class="py-2 px-2.5">Unlimited</td>
-                  </tr>
-                  <tr class="bg-paper/50">
-                    <td class="py-2 px-2.5 font-medium">F.P.F.F</td>
-                    <td class="py-2 px-2.5">41403861012601121</td>
-                    <td class="py-2 px-2.5">Behara Inst. • 17-MAR-2026</td>
-                    <td class="py-2 px-2.5">Unlimited</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 px-2.5 font-medium">S.T.S.D.S.D</td>
-                    <td class="py-2 px-2.5">41403866212601019</td>
-                    <td class="py-2 px-2.5">Behara Inst. • 17-MAR-2026</td>
-                    <td class="py-2 px-2.5">NA</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <!-- 3. Education -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.14em] font-bold text-ink mb-0.5">3. Education</h4>
+          <div class="overflow-x-auto rounded border border-rule">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-paper text-ink border-b border-rule">
+                <tr>
+                  <th class="py-0.5 px-2 font-semibold">Qualification</th>
+                  <th class="py-0.5 px-2 font-semibold">Institution / Board &amp; Reference</th>
+                  <th class="py-0.5 px-2 font-semibold whitespace-nowrap">Year / Result</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">Diploma in Photography</td>
+                  <td class="py-0.5 px-2 text-muted">International School of Design (INSD – Visakhapatnam Centre) • One Year Comprehensive Course</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">2023–24 • Completed (Digital Photography)</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">Intermediate (MPC)</td>
+                  <td class="py-0.5 px-2 text-muted">Board of Intermediate Education, Andhra Pradesh (Model School Junior College, Purohitunivalasa, Salur (M)) • Sl.No. W375665 • Reg: 2324216669</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">MAY-2023 • 450 Marks (Passed Compartmentally)</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">SSC (10th Class)</td>
+                  <td class="py-0.5 px-2 text-muted">Board of Secondary Education, Andhra Pradesh (Sri Sai Surya Public School, Salur, Vizianagaram) • Roll: 2106114610 • Cert: UU 064900</td>
+                  <td class="py-0.5 px-2 text-ink whitespace-nowrap">JUNE 2021 • 574 Marks (First Division)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Declaration & Sign-off -->
-        <div class="pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-          <p>Attached Records: Best Creative Photographer Certificate (Design Connect – Echoes 2025), Yellow Fever Vaccination Record, INSD Digital Photography Diploma, Intermediate &amp; SSC Certificates.</p>
-          <p class="font-semibold text-ink">(SARAGADA APARAN FINISHED)</p>
+        <!-- 4. Documents Details -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.14em] font-bold text-ink mb-0.5">4. Documents Details</h4>
+          <div class="overflow-x-auto rounded border border-rule">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-paper text-ink border-b border-rule">
+                <tr>
+                  <th class="py-0.5 px-2 font-semibold">Document</th>
+                  <th class="py-0.5 px-2 font-semibold">No.</th>
+                  <th class="py-0.5 px-2 font-semibold">Issue Date</th>
+                  <th class="py-0.5 px-2 font-semibold">Place of Issue</th>
+                  <th class="py-0.5 px-2 font-semibold">Validity</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">PASSPORT</td>
+                  <td class="py-0.5 px-2">AG707429</td>
+                  <td class="py-0.5 px-2">03/11/2025</td>
+                  <td class="py-0.5 px-2">VISAKHAPATNAM</td>
+                  <td class="py-0.5 px-2">02/11/2035</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">C.D.C(INDIAN)</td>
+                  <td class="py-0.5 px-2">MUM 643462</td>
+                  <td class="py-0.5 px-2">01/04/2026</td>
+                  <td class="py-0.5 px-2">MUMBAI MUMBAI</td>
+                  <td class="py-0.5 px-2">31/03/2036</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">INDOS NO</td>
+                  <td class="py-0.5 px-2">26ZM8101</td>
+                  <td class="py-0.5 px-2">—</td>
+                  <td class="py-0.5 px-2">—</td>
+                  <td class="py-0.5 px-2">LIFE TIME</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">YELLOW FEVER</td>
+                  <td class="py-0.5 px-2">713</td>
+                  <td class="py-0.5 px-2">16/08/2026</td>
+                  <td class="py-0.5 px-2">VISAKHAPATNAM</td>
+                  <td class="py-0.5 px-2">LIFE TIME</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">SID</td>
+                  <td class="py-0.5 px-2">C35868050</td>
+                  <td class="py-0.5 px-2">16/07/2026</td>
+                  <td class="py-0.5 px-2">CHENNAI</td>
+                  <td class="py-0.5 px-2">15/07/2036</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. STCW Courses (Behara Institute • 17-MAR-2026) -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.14em] font-bold text-ink mb-0.5">5. STCW Courses (Behara Institute • 17-MAR-2026)</h4>
+          <div class="overflow-x-auto rounded border border-rule">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-paper text-ink border-b border-rule">
+                <tr>
+                  <th class="py-0.5 px-2 font-semibold">Course</th>
+                  <th class="py-0.5 px-2 font-semibold">Certificate No.</th>
+                  <th class="py-0.5 px-2 font-semibold">Date</th>
+                  <th class="py-0.5 px-2 font-semibold">Place</th>
+                  <th class="py-0.5 px-2 font-semibold">Validity</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">P.S.T</td>
+                  <td class="py-0.5 px-2">41403861012601121</td>
+                  <td class="py-0.5 px-2">17-MAR-2026</td>
+                  <td class="py-0.5 px-2">BEHARA INSTITUTE</td>
+                  <td class="py-0.5 px-2">Unlimited</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">P.S.S.R</td>
+                  <td class="py-0.5 px-2">41403861012601121</td>
+                  <td class="py-0.5 px-2">17-MAR-2026</td>
+                  <td class="py-0.5 px-2">BEHARA INSTITUTE</td>
+                  <td class="py-0.5 px-2">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">E.F.A</td>
+                  <td class="py-0.5 px-2">41403861012601121</td>
+                  <td class="py-0.5 px-2">17-MAR-2026</td>
+                  <td class="py-0.5 px-2">BEHARA INSTITUTE</td>
+                  <td class="py-0.5 px-2">Unlimited</td>
+                </tr>
+                <tr class="bg-paper/40">
+                  <td class="py-0.5 px-2 font-semibold text-ink">F.P.F.F</td>
+                  <td class="py-0.5 px-2">41403861012601121</td>
+                  <td class="py-0.5 px-2">17-MAR-2026</td>
+                  <td class="py-0.5 px-2">BEHARA INSTITUTE</td>
+                  <td class="py-0.5 px-2">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="py-0.5 px-2 font-semibold text-ink">S.T.S.D.S.D</td>
+                  <td class="py-0.5 px-2">41403866212601019</td>
+                  <td class="py-0.5 px-2">17-MAR-2026</td>
+                  <td class="py-0.5 px-2">BEHARA INSTITUTE</td>
+                  <td class="py-0.5 px-2">Unlimited</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Compact Credential Summary & Sign-Off -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-rule text-[10px] text-muted">
+          <span>Awarded Best Creative Photographer – Design Connect – Echoes 2025 (20-08-2025) • Yellow Fever (Batch 713, Life Time)</span>
+          <span class="font-bold text-ink">(SARAGADA APARANJITHA)</span>
         </div>
       </div>
-    </div>
+    </article>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE LIGHTBOX MODAL                                            -->
+  <!-- LIGHTBOX MODAL FOR CONTACT-SHEET FRAMES                               -->
   <!-- ===================================================================== -->
   <div
     id="lightboxModal"
@@ -692,35 +706,33 @@
     aria-modal="true"
     aria-labelledby="lightboxTitle"
     class="no-print hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center overflow-y-auto"
-    onclick="handleBackdropClick(event)"
+    onclick="handleModalBackdrop(event)"
   >
     <div class="bg-paper text-ink rounded-2xl border border-rule max-w-4xl w-full overflow-hidden shadow-2xl my-auto">
       <div class="flex items-center justify-between px-5 py-3.5 bg-surface border-b border-rule">
         <div class="flex items-center gap-2.5">
-          <span id="lightboxFrameCode" class="text-xs font-mono px-2.5 py-1 rounded-md bg-accentSoft text-accent font-semibold">FRAME 01</span>
-          <span id="lightboxCategoryLabel" class="text-xs uppercase tracking-wider text-muted font-medium"></span>
+          <span id="lightboxBadge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-accentSoft text-accent font-semibold"></span>
+          <span id="lightboxCategory" class="text-xs uppercase tracking-wider text-muted font-medium"></span>
         </div>
         <div class="flex items-center gap-2">
           <button
             type="button"
-            onclick="stepLightbox(-1)"
+            onclick="navigateLightbox(-1)"
             class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper hover:bg-rule/60 border border-rule transition"
-            title="Previous frame"
           >
             ← Prev
           </button>
           <button
             type="button"
-            onclick="stepLightbox(1)"
+            onclick="navigateLightbox(1)"
             class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper hover:bg-rule/60 border border-rule transition"
-            title="Next frame"
           >
             Next →
           </button>
           <button
             type="button"
             onclick="closeLightbox()"
-            aria-label="Close lightbox modal"
+            aria-label="Close lightbox"
             class="ml-1 w-8 h-8 rounded-full bg-paper hover:bg-ink hover:text-paper border border-rule flex items-center justify-center text-sm font-semibold transition"
           >
             ✕
@@ -729,41 +741,36 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <!-- Artwork / Contact Plate -->
-        <div id="lightboxVisual" class="md:col-span-7 bg-ink/5 p-5 flex items-center justify-center min-h-[280px]">
-          <!-- SVG injected dynamically -->
+        <div id="lightboxArtwork" class="md:col-span-7 bg-ink/5 p-5 flex items-center justify-center min-h-[260px]">
+          <!-- Inline SVG artwork injected via JS -->
         </div>
 
-        <!-- Shoot Notes & Technical Metadata -->
         <div class="md:col-span-5 p-5 sm:p-6 bg-surface flex flex-col justify-between space-y-5">
-          <div class="space-y-3.5">
+          <div class="space-y-3">
             <h3 id="lightboxTitle" class="editorial-title text-2xl sm:text-3xl font-semibold text-ink leading-tight"></h3>
-            <p id="lightboxNotes" class="text-sm text-muted leading-relaxed"></p>
+            <p id="lightboxContext" class="text-xs font-semibold uppercase tracking-wider text-accent"></p>
+            <p id="lightboxDescription" class="text-sm text-muted leading-relaxed"></p>
 
-            <div class="rounded-xl bg-paper border border-rule p-3.5 space-y-2 text-xs">
+            <div class="rounded-xl bg-paper border border-rule p-3.5 space-y-2.5 text-xs">
               <div>
-                <span class="uppercase tracking-wider text-[10px] font-bold text-muted block">Camera &amp; Gear</span>
-                <span id="lightboxCamera" class="text-ink font-medium"></span>
+                <span class="uppercase tracking-wider text-[10px] font-bold text-muted block">Camera Fleet</span>
+                <span id="lightboxCamera" class="text-ink font-semibold"></span>
               </div>
               <div>
-                <span class="uppercase tracking-wider text-[10px] font-bold text-muted block">Workflow &amp; Discipline</span>
-                <span id="lightboxWorkflow" class="text-ink font-medium"></span>
-              </div>
-              <div>
-                <span class="uppercase tracking-wider text-[10px] font-bold text-accent block">RAW &amp; Lighting Notes</span>
-                <span id="lightboxLighting" class="text-ink"></span>
+                <span class="uppercase tracking-wider text-[10px] font-bold text-muted block">Shoot Floor &amp; Lighting Notes</span>
+                <span id="lightboxLighting" class="text-ink leading-relaxed"></span>
               </div>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-rule flex items-center justify-between text-xs text-muted">
-            <span id="lightboxContextTag"></span>
+          <div class="pt-3 border-t border-rule flex items-center justify-between text-xs">
+            <span class="text-muted">RAW &amp; Grey Card Standard</span>
             <button
               type="button"
-              onclick="switchSection('workflow'); closeLightbox();"
+              onclick="closeLightbox(); switchSection('workflow');"
               class="text-accent font-semibold hover:underline"
             >
-              View 10-Rule Checklist →
+              Open 10-Rule Checklist →
             </button>
           </div>
         </div>
@@ -774,261 +781,252 @@
   <!-- Footer -->
   <footer class="no-print border-t border-rule bg-surface mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-      <p>Saragada Aparan finished • Photography Portfolio, Shoot Floor Workflow &amp; Resume Dossier</p>
-      <p>Saluru / Vizianagaram, Andhra Pradesh • +91 7569440455</p>
+      <p>Saragada Aparanjitha • Photography Portfolio &amp; 1-Page A4 Dossier</p>
+      <p>+91 7569440455 • saragadaaparanjithagmail.com</p>
     </div>
   </footer>
 
   <script>
     // -----------------------------------------------------------------------
-    // DATA: Portfolio Contact Sheet Items
+    // PORTFOLIO FRAMES DATA
     // -----------------------------------------------------------------------
-    const PORTFOLIO_ITEMS = [
+    const GALLERY_FRAMES = [
       {
         id: 'frame-01',
         code: 'FRAME 01',
-        title: 'Kankatala Textiles Saree Shoot Floor — True Colour & Zari',
-        category: 'saree-studio',
-        categoryLabel: 'Saree & Studio Floor',
-        contextTag: 'Kankatala Textiles Pvt. Ltd. • Till now',
+        title: 'Kankatala Textiles Saree Shoot Floor — RAW & Zari Run',
+        category: 'saree-floor',
+        categoryName: 'Saree Shoot Floor',
+        context: 'Kankatala Textiles Pvt. Ltd. • Till now',
         camera: 'Canon 5D & Sony Alpha 7R II',
-        workflow: '10 Rules for Every Saree Shoot — Colour palette & zari work sorting, grey card frame before shooting',
-        lighting: '3-flash setup (1 ceiling bounce flash + 2 side flashes); RAW capture only (never JPEG) with aperture f/7.1–f/9 and controlled ISO.',
-        notes: 'Commercial saree floor execution focused on faithful textile dye accuracy, crisp zari reflection, and repeatable batch consistency across light and dark weaves.',
-        palette: ['#8C3B2B', '#D4A359', '#1F2937'],
-        accentText: 'RAW • 3-FLASH • GREY CARD'
+        lighting: '3-light all-flash setup (1 ceiling bounce top light + 2 side flashes near corners, slightly inward); no continuous/video lights; RAW only; grey card in every setup; f/7.1–f/9 aperture with ISO flex.',
+        description: 'Commercial saree and model shoot execution following the 10 Rules: colour palette and zari/work sorting before shooting, 5–6 test frames on the opening saree, and distinct exposure care for light and dark weaves.',
+        colors: ['#8C3B2B', '#D4A359', '#1E1B18'],
+        tag: 'RAW • 3-FLASH • f/7.1–f/9'
       },
       {
         id: 'frame-02',
         code: 'FRAME 02',
-        title: 'Double-Shade Saree & Fold Curl Verification Frame',
-        category: 'saree-studio',
-        categoryLabel: 'Saree & Studio Floor',
-        contextTag: 'Commercial Saree Floor • Rule #06 & #10',
+        title: 'Double-Shade Saree Extra Curl & Fold Shot',
+        category: 'saree-floor',
+        categoryName: 'Saree Shoot Floor',
+        context: 'Saree Shoot Floor • Rule #06 & #10',
         camera: 'Sony Alpha 7R II & Canon 5D',
-        workflow: 'Separate light/dark exposure trim + dedicated extra frame for double-shade curl & pallu transition',
-        lighting: 'Flash-only rig (no continuous/video lights); small ISO adjustments from locked f/7.1–f/9 baseline plus an extra reference shot for editors.',
-        notes: 'Ensures editors can see exact shade transitions along folds and curls without guesswork or blown highlights.',
-        palette: ['#3B5249', '#C87D55', '#F3E8E5'],
-        accentText: 'DOUBLE-SHADE EXTRA SHOT'
+        lighting: 'Flash-only rig with separate small ISO adjustments between light and dark sarees; one extra shot capturing curl/fold and colour transition.',
+        description: 'Captures a dedicated extra frame on double-shade sarees so editors have clean reference across weave curls and colour shifts.',
+        colors: ['#35524A', '#C97A52', '#FAF8F5'],
+        tag: 'DOUBLE-SHADE EXTRA SHOT'
       },
       {
         id: 'frame-03',
         code: 'FRAME 03',
-        title: 'Model & Drape Studio Floor — Opening Test Calibration',
-        category: 'saree-studio',
-        categoryLabel: 'Saree & Studio Floor',
-        contextTag: 'Studio / Commercial Floor • Rule #07 & #08',
-        camera: 'Sony Alpha 7 II & Canon 5D',
-        workflow: '5–6 test frames on the first saree of the day, grouped by colour family before full run',
-        lighting: '1 top ceiling bounce flash + 2 angled side flashes positioned slightly inward from corners for even edge-to-edge coverage.',
-        notes: 'Taking time on test frames and grouping similar colour palettes prevents exposure drift during high-volume commercial sessions.',
-        palette: ['#6B3E26', '#E0B973', '#2B2825'],
-        accentText: 'TEST FRAMES & PALETTE RUN'
+        title: 'Opening Test Calibration & Colour/Zari Sorting',
+        category: 'saree-floor',
+        categoryName: 'Saree Shoot Floor',
+        context: 'Saree Shoot Floor • Rule #07, #08 & #09',
+        camera: 'Canon 5D & Alpha 7 II',
+        lighting: '5–6 test frames on the first saree of the day before grouping similar colours and separating heavy zari/work pieces.',
+        description: 'Establishes accurate lighting and exposure from the start of the floor shift and keeps batch runs consistent.',
+        colors: ['#6B3E26', '#E3BC74', '#262320'],
+        tag: 'TEST FRAMES & SORTING'
       },
       {
         id: 'frame-04',
         code: 'FRAME 04',
         title: 'Design Connect – Echoes 2025 (Viswanadh Sports Club)',
         category: 'events-creative',
-        categoryLabel: 'Events & Creative',
-        contextTag: 'NSD International School of Design • 20-08-2025',
-        camera: 'Sony Alpha 7 II & RX1',
-        workflow: 'Best Creative Photographer recognition — live event moments, design showcases & candid energy',
-        lighting: 'Mixed indoor/club ambient & flash balance with agile framing and responsive ISO control.',
-        notes: 'Captured creative design presentations, collaborative moments, and expressive movement during the Echoes 2025 event in Visakhapatnam.',
-        palette: ['#9E3B24', '#264653', '#E9C46A'],
-        accentText: 'BEST CREATIVE PHOTOGRAPHER'
+        categoryName: 'Events & Creative',
+        context: 'NSD International School of Design • 20-08-2025',
+        camera: 'Alpha 7 II & RX1',
+        lighting: 'Event lighting adapted to stage and floor movement with responsive exposure and composition.',
+        description: 'Awarded Best Creative Photographer at Design Connect – Echoes 2025 in Visakhapatnam.',
+        colors: ['#9E3B24', '#264653', '#E9C46A'],
+        tag: 'ECHOES 2025 • AWARDED'
       },
       {
         id: 'frame-05',
         code: 'FRAME 05',
-        title: 'Portable Full-Frame Observational Study (RX1)',
+        title: 'Portable Full-Frame Observational Frames (RX1)',
         category: 'events-creative',
-        categoryLabel: 'Events & Creative',
-        contextTag: 'Creative & Event Assignments',
-        camera: 'Sony RX1 (Compact Full-Frame)',
-        workflow: 'Discreet, lightweight full-frame capture for fast-moving creative environments',
-        lighting: 'Natural & available light shaped by deliberate shutter/aperture pairing and clean RAW shadow recovery.',
-        notes: 'Demonstrates compact full-frame agility when moving quickly between rooms, displays, and live subjects without heavy rig encumbrance.',
-        palette: ['#2A3B4C', '#B56576', '#FAF8F5'],
-        accentText: 'COMPACT FULL-FRAME RAW'
+        categoryName: 'Events & Creative',
+        context: 'Creative & Event Photography',
+        camera: 'RX1 (Compact Full-Frame)',
+        lighting: 'Compact full-frame capture balanced for subtle ambient transitions and decisive framing.',
+        description: 'Uses RX1 portability for agile creative and event documentation.',
+        colors: ['#2A3B4C', '#B56576', '#F4F1EC'],
+        tag: 'RX1 • COMPACT FULL-FRAME'
       },
       {
         id: 'frame-06',
         code: 'FRAME 06',
-        title: 'High-Resolution Detail & Texture Study (Alpha 7R II)',
-        category: 'events-creative',
-        categoryLabel: 'Events & Creative',
-        contextTag: 'Studio & Creative Detail Work',
-        camera: 'Sony Alpha 7R II',
-        workflow: 'High-resolution RAW capture with grey card colour reference and f/7.1–f/9 depth discipline',
-        lighting: 'Controlled directional light with steady camera support to preserve micro-texture and fine surface detail.',
-        notes: 'Built for crisp edge-to-edge detail where fabric weave, craft finish, and true neutral colour matter.',
-        palette: ['#4A4E69', '#C9ADA7', '#22223B'],
-        accentText: 'HIGH-RES • f/7.1–f/9'
+        title: 'High-Resolution Grey Card & Texture Study',
+        category: 'studio-camera',
+        categoryName: 'Studio & Camera',
+        context: 'Alpha 7R II Studio Workflow',
+        camera: 'Alpha 7R II',
+        lighting: 'Controlled flash setup with grey card in frame before shooting starts and aperture held within f/7.1–f/9.',
+        description: 'Preserves fine fabric texture, weave detail, and reliable neutral colour reference.',
+        colors: ['#4A4E69', '#C9ADA7', '#22223B'],
+        tag: 'ALPHA 7R II • GREY CARD'
       },
       {
         id: 'frame-07',
         code: 'FRAME 07',
-        title: 'Photography Instruction & Practical Floor Mentoring (Castra)',
-        category: 'teaching-diploma',
-        categoryLabel: 'Teaching & Diploma',
-        contextTag: 'Castra • Jan 2024 to 2025',
-        camera: 'Sony VI & Mirrorless / DSLR Systems',
-        workflow: 'Hands-on teaching of exposure triangle, camera operation, framing, and shoot-floor habits',
-        lighting: 'Guided practical demonstrations comparing light direction, exposure accuracy, and RAW vs. JPEG outcomes.',
-        notes: 'Translates studio and assignment experience into clear, step-by-step guidance for learners building core camera confidence.',
-        palette: ['#2D6A4F', '#95D5B2', '#1B4332'],
-        accentText: 'TEACHING • JAN 2024–2025'
+        title: 'Multi-Body Studio & Commercial Shoot Discipline',
+        category: 'studio-camera',
+        categoryName: 'Studio & Camera',
+        context: 'Canon 5D, Alpha 7 II & Sony VI',
+        camera: 'Canon 5D, Alpha 7 II & Sony VI',
+        lighting: 'Consistent shutter and aperture with measured ISO adjustments checked frame by frame.',
+        description: 'Demonstrates fluency across DSLR and mirrorless systems in structured studio environments.',
+        colors: ['#2D4A3E', '#A3B18A', '#1B2A24'],
+        tag: '5D • A7 II • SONY VI'
       },
       {
         id: 'frame-08',
         code: 'FRAME 08',
-        title: 'Diploma in Digital Photography — Creative Skills Assignments',
-        category: 'teaching-diploma',
-        categoryLabel: 'Teaching & Diploma',
-        contextTag: 'INSD Visakhapatnam • Academic Year 2023–24',
-        camera: 'Sony VI, Alpha Series & DSLR/Mirrorless Practice',
-        workflow: 'One-year comprehensive Diploma in Digital Photography creative skills assignments',
-        lighting: 'Foundational lighting, composition, colour awareness, and structured visual storytelling.',
-        notes: 'Establishes formal academic grounding in digital photography completed at the International School of Design (INSD), Visakhapatnam.',
-        palette: ['#7F4F24', '#DDB892', '#EDE0D4'],
-        accentText: 'INSD DIPLOMA (2023–24)'
+        title: 'Photography Instruction (Castra) & INSD Diploma',
+        category: 'studio-camera',
+        categoryName: 'Studio & Camera',
+        context: 'Castra (Jan 2024–2025) & INSD (2023–24)',
+        camera: 'Sony VI & Diploma Camera Practice',
+        lighting: 'Instructional demonstrations covering exposure, lighting, and creative skill assignments.',
+        description: 'Combines one-year Diploma training in Digital Photography at INSD Visakhapatnam with teaching photography at Castra.',
+        colors: ['#7F4F24', '#DDB892', '#2E1E12'],
+        tag: 'CASTRA & INSD DIPLOMA'
       }
     ];
 
     // -----------------------------------------------------------------------
-    // DATA: 10 Rules for Every Saree Shoot Checklist
+    // 10 RULES FOR EVERY SAREE SHOOT CHECKLIST DATA
     // -----------------------------------------------------------------------
-    const SAREE_RULES = [
+    const TEN_SAREE_RULES = [
       {
         num: '01',
         title: 'Shoot RAW only',
-        summary: 'Never shoot JPEG—it cannot be colour-corrected afterwards with full fidelity.',
-        tip: 'Verify RAW recording format before the first frame of the day.'
+        detail: 'Never shoot JPEG—it cannot be properly colour-corrected afterwards.'
       },
       {
         num: '02',
         title: '3 lights, all flash — 1 fixed, 2 side',
-        summary: 'One fixed top light aimed at the ceiling to bounce light down; two side flashes placed near corners (slightly inward so light reaches the far side).',
-        tip: 'Adjust the two side flashes to suit the width and drape of each saree.'
+        detail: '1 fixed top light aimed toward the ceiling to bounce reflection down; 2 side flashes near corners (slightly inward so light reaches the far side), adjusted to suit the saree.'
       },
       {
         num: '03',
         title: 'No continuous or video lights',
-        summary: 'Do not use continuous or video lights for photography; use flash only on every setup.',
-        tip: 'All three flashes fire cleanly on the shutter click.'
+        detail: 'Use flash only on every setup—no continuous or video lights for photography.'
       },
       {
         num: '04',
         title: 'Grey card in every setup',
-        summary: 'Place the grey card inside the frame before shooting starts as the editor’s true colour reference.',
-        tip: 'Capture a clean grey-card reference frame whenever lighting or setup changes.'
+        detail: 'Place the grey card in frame before shooting starts as the editor’s reference for true colour.'
       },
       {
         num: '05',
         title: 'Keep shutter & aperture consistent — ISO can flex a little',
-        summary: 'Aperture starts at f/7.1 and goes up to f/9 only as a last option. Adjust ISO slightly when needed and inspect the frame each time.',
-        tip: 'Take extra check shots whenever you change ISO.'
+        detail: 'Aperture starts at f/7.1 and goes up to f/9 only as a last option; adjust ISO slightly when needed and check the frame each time ISO changes.'
       },
       {
         num: '06',
         title: 'Light and dark sarees are not shot the same way',
-        summary: 'Dark sarees and light sarees require different exposure handling—apply controlled small ISO adjustments from Rule #05.',
-        tip: 'Check highlights on light sarees and shadow detail on dark sarees frame by frame.'
+        detail: 'Light and dark sarees require different exposure handling—apply small ISO adjustments from Rule #05 and verify frame by frame.'
       },
       {
         num: '07',
         title: 'First saree of the day — take your time',
-        summary: 'Shoot 5–6 test frames on the first saree, inspect output carefully, correct lighting/exposure, and only then continue.',
-        tip: 'Never rush the opening saree just to start quickly.'
+        detail: 'Shoot 5–6 test frames on the first saree, check output properly, adjust lighting/exposure, and only then continue.'
       },
       {
         num: '08',
         title: 'Sort by colour palette before shooting',
-        summary: 'Group sarees of similar colour together and shoot them in one run to keep exposure consistent and save time.',
-        tip: 'Batching similar hues reduces repetitive re-metering.'
+        detail: 'Group sarees of similar colour together and shoot in one run to keep exposure consistent and save time.'
       },
       {
         num: '09',
         title: 'Sort by zari / work type too',
-        summary: 'Separate heavy zari or heavy-work sarees from plain pieces before shooting because each reflects light differently.',
-        tip: 'Watch metallic zari specular highlights closely during test and main frames.'
+        detail: 'Separate heavy zari or heavy-work sarees from plain ones before shooting because each reflects light differently.'
       },
       {
         num: '10',
         title: 'Double-shade sarees need one extra shot',
-        summary: 'Capture the curl/fold clearly, then take one additional frame of that piece for the editor.',
-        tip: 'Helps editors verify both shades and the transition zone cleanly.'
+        detail: 'Capture the curl/fold clearly, then take one additional frame of that piece for the editor.'
       }
     ];
 
     // -----------------------------------------------------------------------
     // STATE
     // -----------------------------------------------------------------------
-    let activeSection = 'portfolio';
-    let activeFilter = 'all';
-    let currentVisibleItems = [...PORTFOLIO_ITEMS];
-    let currentLightboxIndex = 0;
-    const checkedRules = new Set();
+    let currentSection = 'portfolio';
+    let currentFilter = 'all';
+    let visibleFrames = [...GALLERY_FRAMES];
+    let activeLightboxIdx = 0;
+    let onePagePreviewEnabled = false;
+    const completedRules = new Set();
 
     // -----------------------------------------------------------------------
-    // RENDERING: SVG Editorial Artwork for Contact Sheet Frames
+    // INLINE SVG FRAME RENDERER
     // -----------------------------------------------------------------------
-    function buildFrameSVG(item) {
-      const [c1, c2, c3] = item.palette;
-      return `
-        <svg viewBox="0 0 400 280" class="w-full h-full object-cover" role="img" aria-label="${item.title}">
-          <defs>
-            <linearGradient id="grad-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${c1}" />
-              <stop offset="100%" stop-color="${c3}" />
-            </linearGradient>
-          </defs>
-          <rect width="400" height="280" fill="#F3EFE8" />
-          <rect x="14" y="14" width="372" height="252" rx="8" fill="url(#grad-${item.id})" />
-          <!-- Subtle editorial rule & crop marks -->
-          <rect x="28" y="28" width="344" height="224" rx="4" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="6 4" />
-          <path d="M22 38 V22 H38 M362 22 H378 V38 M22 242 V258 H38 M362 258 H378 V242" stroke="#FFFFFF" stroke-width="1.8" fill="none" opacity="0.7" />
-          <!-- Textile / Aperture Motif -->
-          <circle cx="295" cy="115" r="46" fill="${c2}" opacity="0.26" />
-          <circle cx="295" cy="115" r="26" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55" />
-          <!-- Frame Metadata inside plate -->
-          <text x="42" y="62" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2" opacity="0.85">${item.code}</text>
-          <text x="42" y="182" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="24" font-weight="600">${escapeXML(item.categoryLabel)}</text>
-          <rect x="42" y="198" width="215" height="24" rx="4" fill="rgba(24,23,21,0.48)" />
-          <text x="50" y="214" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">${escapeXML(item.accentText)}</text>
-        </svg>
-      `;
-    }
-
-    function escapeXML(str) {
-      return String(str)
+    function escapeHtml(text) {
+      return String(text)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
+    function buildFrameSVG(frame) {
+      const [c1, c2, c3] = frame.colors;
+      return `
+        <svg viewBox="0 0 400 280" class="w-full h-full object-cover" role="img" aria-label="${escapeHtml(frame.title)}">
+          <defs>
+            <linearGradient id="grad-${frame.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c3}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="280" fill="#F2EEE6" />
+          <rect x="14" y="14" width="372" height="252" rx="8" fill="url(#grad-${frame.id})" />
+          <rect x="28" y="28" width="344" height="224" rx="4" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1" stroke-dasharray="6 4" />
+          <circle cx="302" cy="110" r="46" fill="${c2}" opacity="0.26" />
+          <circle cx="302" cy="110" r="24" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55" />
+          <text x="42" y="60" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2" opacity="0.9">${escapeHtml(frame.code)}</text>
+          <text x="42" y="176" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="24" font-weight="600">${escapeHtml(frame.categoryName)}</text>
+          <rect x="42" y="192" width="232" height="24" rx="4" fill="rgba(24,23,21,0.52)" />
+          <text x="50" y="208" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="1.1">${escapeHtml(frame.tag)}</text>
+        </svg>
+      `;
+    }
+
     // -----------------------------------------------------------------------
-    // RENDERING: Portfolio Grid
+    // GALLERY FILTERING & RENDERING
     // -----------------------------------------------------------------------
-    function renderPortfolio() {
-      const grid = document.getElementById('portfolioGrid');
-      const countEl = document.getElementById('portfolioCount');
+    function filterGallery(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const selected = btn.dataset.filter === filter;
+        btn.setAttribute('aria-selected', String(selected));
+        btn.className = selected
+          ? 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper'
+          : 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40';
+      });
+      renderGallery();
+    }
 
-      currentVisibleItems = activeFilter === 'all'
-        ? [...PORTFOLIO_ITEMS]
-        : PORTFOLIO_ITEMS.filter((item) => item.category === activeFilter);
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const countEl = document.getElementById('galleryCount');
 
-      countEl.innerHTML = `Showing <strong class="text-ink">${currentVisibleItems.length}</strong> contact-sheet ${currentVisibleItems.length === 1 ? 'frame' : 'frames'} • Click any frame to inspect lighting &amp; RAW notes`;
+      visibleFrames = currentFilter === 'all'
+        ? [...GALLERY_FRAMES]
+        : GALLERY_FRAMES.filter((f) => f.category === currentFilter);
 
-      grid.innerHTML = currentVisibleItems.map((item, idx) => `
+      countEl.innerHTML = `Showing <strong class="text-ink">${visibleFrames.length}</strong> contact-sheet ${visibleFrames.length === 1 ? 'frame' : 'frames'} • Click any frame to open lightbox`;
+
+      grid.innerHTML = visibleFrames.map((frame, idx) => `
         <article
           tabindex="0"
           role="button"
-          aria-label="Inspect ${item.title}"
+          aria-label="Open lightbox for ${escapeHtml(frame.title)}"
           onclick="openLightbox(${idx})"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}"
           class="contact-frame group cursor-pointer bg-surface rounded-2xl border border-rule p-3 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-accent"
@@ -1036,119 +1034,99 @@
           <div>
             <div class="aspect-[10/7] rounded-xl overflow-hidden bg-paper border border-rule/60">
               <div class="frame-art w-full h-full">
-                ${buildFrameSVG(item)}
+                ${buildFrameSVG(frame)}
               </div>
             </div>
             <div class="mt-3.5 px-1">
-              <div class="flex items-center justify-between gap-2 text-[11px] text-muted font-medium">
-                <span class="uppercase tracking-wider text-accent font-semibold">${item.categoryLabel}</span>
-                <span>${item.code}</span>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-medium">
+                <span class="uppercase tracking-wider text-accent font-semibold">${escapeHtml(frame.categoryName)}</span>
+                <span class="text-muted">${escapeHtml(frame.code)}</span>
               </div>
               <h3 class="editorial-title text-xl font-semibold text-ink mt-1 leading-snug group-hover:text-accent transition">
-                ${item.title}
+                ${escapeHtml(frame.title)}
               </h3>
-              <p class="text-xs text-muted mt-1 line-clamp-2">
-                ${item.camera} • ${item.contextTag}
+              <p class="text-xs text-muted mt-1">
+                ${escapeHtml(frame.camera)}
               </p>
             </div>
           </div>
 
           <div class="mt-4 pt-2.5 px-1 border-t border-rule/70 flex items-center justify-between text-xs font-medium">
-            <span class="text-muted truncate pr-2">${item.accentText}</span>
+            <span class="text-muted truncate pr-2">${escapeHtml(frame.tag)}</span>
             <span class="text-ink group-hover:text-accent shrink-0">Inspect →</span>
           </div>
         </article>
       `).join('');
     }
 
-    function filterPortfolio(filterKey) {
-      activeFilter = filterKey;
-      document.querySelectorAll('.filter-tab').forEach((btn) => {
-        const isSelected = btn.dataset.filter === filterKey;
-        btn.setAttribute('aria-selected', String(isSelected));
-        if (isSelected) {
-          btn.className = 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper';
-        } else {
-          btn.className = 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40';
-        }
-      });
-      renderPortfolio();
-    }
-
     // -----------------------------------------------------------------------
-    // RENDERING & INTERACTION: 10-Step Saree Shoot Floor Checklist
+    // 10 RULES CHECKLIST RENDERING & INTERACTIONS
     // -----------------------------------------------------------------------
-    function renderChecklist() {
-      const container = document.getElementById('workflowChecklist');
-      container.innerHTML = SAREE_RULES.map((rule) => {
-        const isChecked = checkedRules.has(rule.num);
+    function renderRulesChecklist() {
+      const container = document.getElementById('rulesChecklistGrid');
+      container.innerHTML = TEN_SAREE_RULES.map((rule) => {
+        const done = completedRules.has(rule.num);
         return `
-          <label
-            class="flex items-start gap-3.5 rounded-xl border p-4 cursor-pointer transition select-none ${
-              isChecked
-                ? 'bg-accentSoft/60 border-accent/40'
-                : 'bg-paper/60 border-rule hover:border-ink/35'
-            }"
-          >
+          <label class="flex items-start gap-3.5 rounded-xl border p-4 cursor-pointer transition select-none ${
+            done ? 'bg-accentSoft/60 border-accent/40' : 'bg-paper/65 border-rule hover:border-ink/35'
+          }">
             <input
               type="checkbox"
-              ${isChecked ? 'checked' : ''}
+              ${done ? 'checked' : ''}
               onchange="toggleRule('${rule.num}')"
-              class="mt-1 h-4 w-4 rounded border-rule text-accent focus:ring-accent accent-[#8C3B2B] shrink-0"
+              class="mt-1 h-4 w-4 rounded border-rule accent-[#8C3B2B] shrink-0"
             />
             <div class="space-y-1">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-surface border border-rule text-accent">
                   RULE ${rule.num}
                 </span>
-                <span class="text-sm font-semibold text-ink ${isChecked ? 'line-through opacity-75' : ''}">
-                  ${rule.title}
+                <span class="text-sm font-semibold text-ink ${done ? 'line-through opacity-75' : ''}">
+                  ${escapeHtml(rule.title)}
                 </span>
               </div>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">${rule.summary}</p>
-              <p class="text-xs text-ink/80 font-medium">Floor note: <span class="font-normal text-muted">${rule.tip}</span></p>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(rule.detail)}</p>
             </div>
           </label>
         `;
       }).join('');
-
-      updateChecklistProgress();
+      updateRuleProgress();
     }
 
-    function toggleRule(ruleNum) {
-      if (checkedRules.has(ruleNum)) {
-        checkedRules.delete(ruleNum);
+    function toggleRule(num) {
+      if (completedRules.has(num)) {
+        completedRules.delete(num);
       } else {
-        checkedRules.add(ruleNum);
+        completedRules.add(num);
       }
-      renderChecklist();
+      renderRulesChecklist();
     }
 
-    function checkAllRules() {
-      SAREE_RULES.forEach((r) => checkedRules.add(r.num));
-      renderChecklist();
-      showToast('All 10 saree shoot floor rules marked as verified.');
+    function completeAllRules() {
+      TEN_SAREE_RULES.forEach((r) => completedRules.add(r.num));
+      renderRulesChecklist();
+      showToast('All 10 Saree Shoot Floor rules marked complete.');
     }
 
-    function resetChecklist() {
-      checkedRules.clear();
-      renderChecklist();
-      showToast('Floor checklist reset to 0 / 10.');
+    function resetAllRules() {
+      completedRules.clear();
+      renderRulesChecklist();
+      showToast('10-Rule Saree Shoot checklist reset.');
     }
 
-    function updateChecklistProgress() {
-      const count = checkedRules.size;
-      const pct = (count / SAREE_RULES.length) * 100;
-      document.getElementById('checklistProgressLabel').textContent = `${count} / ${SAREE_RULES.length} Steps`;
-      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+    function updateRuleProgress() {
+      const total = TEN_SAREE_RULES.length;
+      const done = completedRules.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('ruleProgressText').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('ruleProgressBar').style.width = `${pct}%`;
     }
 
     // -----------------------------------------------------------------------
-    // SECTION NAVIGATION & PRINT / PDF
+    // SECTION SWITCHING, 1-PAGE PREVIEW & PRINT / SAVE 1-PAGE PDF
     // -----------------------------------------------------------------------
-    function switchSection(sectionKey) {
-      activeSection = sectionKey;
-
+    function switchSection(section) {
+      currentSection = section;
       const sections = {
         portfolio: document.getElementById('section-portfolio'),
         workflow: document.getElementById('section-workflow'),
@@ -1157,54 +1135,55 @@
 
       Object.entries(sections).forEach(([key, el]) => {
         if (!el) return;
-        if (key === sectionKey) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
+        el.classList.toggle('hidden', key !== section);
       });
 
       document.querySelectorAll('.section-tab').forEach((btn) => {
-        const active = btn.dataset.sectionBtn === sectionKey;
-        if (active) {
-          btn.className = 'section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper';
-        } else {
-          btn.className = 'section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40';
-        }
+        const active = btn.dataset.sectionBtn === section;
+        btn.className = active
+          ? 'section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-ink text-paper'
+          : 'section-tab px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-surface text-ink border border-rule hover:border-ink/40';
       });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function printResume() {
-      // Ensure the 2-page resume section is visible before invoking print dialog
+    function toggleOnePagePreview() {
+      switchSection('resume');
+      onePagePreviewEnabled = !onePagePreviewEnabled;
+      document.body.classList.toggle('one-page-preview', onePagePreviewEnabled);
+      const btn = document.getElementById('onePagePreviewBtn');
+      btn.setAttribute('aria-pressed', String(onePagePreviewEnabled));
+      showToast(onePagePreviewEnabled
+        ? '1-Page A4 Print Preview enabled (framed to 1 single A4 sheet).'
+        : '1-Page A4 Print Preview turned off.');
+    }
+
+    function printOnePageResume() {
       switchSection('resume');
       setTimeout(() => {
         try {
           window.print();
         } catch (err) {
-          showToast('Use your browser Print / Save as PDF option (Ctrl+P or Cmd+P) to export the 2-page resume.');
+          showToast('Use Ctrl+P or Cmd+P and choose A4 Portrait with Save as PDF for 1 page.');
         }
-      }, 120);
+      }, 100);
     }
 
     // -----------------------------------------------------------------------
-    // LIGHTBOX MODAL LOGIC
+    // LIGHTBOX MODAL CONTROLS
     // -----------------------------------------------------------------------
-    function openLightbox(index) {
-      if (!currentVisibleItems.length) return;
-      currentLightboxIndex = (index + currentVisibleItems.length) % currentVisibleItems.length;
-      const item = currentVisibleItems[currentLightboxIndex];
+    function openLightbox(idx) {
+      if (!visibleFrames.length) return;
+      activeLightboxIdx = (idx + visibleFrames.length) % visibleFrames.length;
+      const frame = visibleFrames[activeLightboxIdx];
 
-      document.getElementById('lightboxFrameCode').textContent = item.code;
-      document.getElementById('lightboxCategoryLabel').textContent = item.categoryLabel;
-      document.getElementById('lightboxVisual').innerHTML = buildFrameSVG(item);
-      document.getElementById('lightboxTitle').textContent = item.title;
-      document.getElementById('lightboxNotes').textContent = item.notes;
-      document.getElementById('lightboxCamera').textContent = item.camera;
-      document.getElementById('lightboxWorkflow').textContent = item.workflow;
-      document.getElementById('lightboxLighting').textContent = item.lighting;
-      document.getElementById('lightboxContextTag').textContent = item.contextTag;
+      document.getElementById('lightboxBadge').textContent = frame.code;
+      document.getElementById('lightboxCategory').textContent = frame.categoryName;
+      document.getElementById('lightboxArtwork').innerHTML = buildFrameSVG(frame);
+      document.getElementById('lightboxTitle').textContent = frame.title;
+      document.getElementById('lightboxContext').textContent = frame.context;
+      document.getElementById('lightboxDescription').textContent = frame.description;
+      document.getElementById('lightboxCamera').textContent = frame.camera;
+      document.getElementById('lightboxLighting').textContent = frame.lighting;
 
       document.getElementById('lightboxModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1215,11 +1194,11 @@
       document.body.style.overflow = '';
     }
 
-    function stepLightbox(delta) {
-      openLightbox(currentLightboxIndex + delta);
+    function navigateLightbox(step) {
+      openLightbox(activeLightboxIdx + step);
     }
 
-    function handleBackdropClick(event) {
+    function handleModalBackdrop(event) {
       if (event.target.id === 'lightboxModal') {
         closeLightbox();
       }
@@ -1229,39 +1208,38 @@
       const modal = document.getElementById('lightboxModal');
       if (modal.classList.contains('hidden')) return;
       if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowRight') stepLightbox(1);
-      if (event.key === 'ArrowLeft') stepLightbox(-1);
+      if (event.key === 'ArrowRight') navigateLightbox(1);
+      if (event.key === 'ArrowLeft') navigateLightbox(-1);
     });
 
     // -----------------------------------------------------------------------
-    // CONTACT COPY & STATUS TOAST (NO alert())
+    // CLIPBOARD & TOAST HELPERS
     // -----------------------------------------------------------------------
-    function copyContactInfo() {
-      const text = 'Saragada Aparan finished | Email: saragadaaparanjithagmail.com | Phone: +91 7569440455 | Location: Saluru / Vizianagaram, Andhra Pradesh';
+    function copyContactDetails() {
+      const info = 'Saragada Aparanjitha | Email: saragadaaparanjithagmail.com | Mobile: +91 7569440455 | Saluru / Vizianagaram, AP';
       try {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'absolute';
-        tempInput.style.left = '-9999px';
-        document.body.appendChild(tempInput);
-        tempInput.select();
+        const area = document.createElement('textarea');
+        area.value = info;
+        area.setAttribute('readonly', '');
+        area.style.position = 'absolute';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
         document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showToast('Contact details copied to clipboard.');
+        document.body.removeChild(area);
+        showToast('Contact information copied to clipboard.');
       } catch (e) {
-        showToast('Contact: saragadaaparanjithagmail.com • +91 7569440455');
+        showToast('saragadaaparanjithagmail.com • +91 7569440455');
       }
     }
 
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('statusToast');
-      const textEl = document.getElementById('statusToastText');
-      textEl.textContent = message;
+      document.getElementById('statusToastText').textContent = message;
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => hideToast(), 4200);
+      toastTimer = setTimeout(() => hideToast(), 4000);
     }
 
     function hideToast() {
@@ -1269,11 +1247,11 @@
     }
 
     // -----------------------------------------------------------------------
-    // INITIALIZE
+    // INITIALIZATION
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      renderPortfolio();
-      renderChecklist();
+      renderGallery();
+      renderRulesChecklist();
     });
   </script>
 </body>
